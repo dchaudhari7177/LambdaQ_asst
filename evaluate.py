@@ -3,6 +3,7 @@
 Usage: python evaluate.py
 """
 import json
+import sys
 
 from extract import extract
 
@@ -37,6 +38,7 @@ def print_accuracy(title, results):
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")   # Windows cannot print "●" otherwise
     results = run()
     # I looked at 01-12 while writing the rules. 13-24 were kept for the final check.
     print_accuracy("Practice", {id: r for id, r in results.items() if id <= "12"})

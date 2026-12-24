@@ -102,5 +102,6 @@ def extract(text):
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
     with open(sys.argv[1], encoding="utf-8") as file:
         print(json.dumps(extract(file.read()), indent=2, ensure_ascii=False))
