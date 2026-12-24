@@ -5,7 +5,7 @@ Usage: python evaluate.py
 import json
 import sys
 
-from extract import extract
+from extract import extract, get_skills
 
 FIELDS = ["name", "email", "years", "skills"]
 
@@ -37,6 +37,20 @@ def print_accuracy(title, results):
         print(f"  {field:7} {right}/{len(results)} = {right / len(results):.0%}")
 
 
+def print_failed_change():
+    """The change that did not help: also split skills on '/'."""
+    before = after = 0
+    with open("answers.json", encoding="utf-8") as file:
+        answers = json.load(file)
+    for id, want in answers.items():
+        with open(f"resumes/{id}.txt", encoding="utf-8") as file:
+            text = file.read()
+        before += is_correct("skills", get_skills(text), want["skills"])
+        after += is_correct("skills", get_skills(text, ",|;/"), want["skills"])
+    print("\nChange that did not help: also split skills on '/'")
+    print(f"  skills before {before}/{len(answers)}, after {after}/{len(answers)}")
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")   # Windows cannot print "●" otherwise
     results = run()
@@ -51,3 +65,5 @@ if __name__ == "__main__":
             correct, got, want = result[field]
             if not correct:
                 print(f"  {id} {field}: got {got!r}, want {want!r}")
+
+    print_failed_change()

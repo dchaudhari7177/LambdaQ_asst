@@ -83,12 +83,12 @@ def get_years(text):
     return float(match.group(1)) if match else 0.0
 
 
-def get_skills(text):
+def get_skills(text, separators=",|;"):
     skills = []
     for line in get_section(text, SKILL_HEADINGS):
         line = re.sub(r"\(.*?\)", "", line)   # "Python (advanced)" -> "Python"
         line = line.split(":")[-1]            # "Tools: Excel" -> "Excel"
-        for skill in re.split(r"[,|;]", line):
+        for skill in re.split(f"[{separators}]", line):
             skill = skill.strip(" -•\t")
             if skill:
                 skills.append(skill)
