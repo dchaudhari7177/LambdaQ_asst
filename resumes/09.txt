@@ -1,0 +1,12 @@
+Priya Nair
+priya.nair@example.com
+
+Education
+BCA, Kochi, 2023 - 2026
+
+Internship
+Web Intern, Lotus Digital
+Jun'25 – Aug'25
+
+Skills
+Python (advanced), Java (basic), Flask (intermediate)

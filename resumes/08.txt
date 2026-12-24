@@ -1,0 +1,12 @@
+Senior Data Analyst
+Daniel Kim
+daniel.kim@example.com
+
+Summary
+Analyst with 4 years of experience in retail reporting.
+
+Skills
+SQL, Power BI, Excel, Python
+
+Certifications
+Google Data Analytics Certificate

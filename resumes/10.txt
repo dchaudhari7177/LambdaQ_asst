@@ -1,0 +1,11 @@
+Arjun Mehta
+arjun.mehta@example.com
+
+Experience
+Java Developer, Swift Freight
+Mar 2021 - Mar 2024
+Worked at a company with 20 years of experience in logistics.
+Maintained the shipment tracking module.
+
+Skills
+Java, Spring Boot, MySQL

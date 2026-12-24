@@ -1,0 +1,13 @@
+Vikram Singh Rathore
+vikram.rathore@example.com
+
+Education
+B.Tech Information Technology
+Aug 2022 - May 2026
+
+Experience
+Android Intern, Peacock Mobile
+Jan 2026 - Jun 2026
+
+Skills
+Kotlin, Android, Firebase, Git

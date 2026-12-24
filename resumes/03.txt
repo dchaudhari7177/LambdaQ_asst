@@ -1,0 +1,14 @@
+Meera Iyer
+meera.iyer@example.com
+
+Objective
+Final year student looking for a first job in software.
+
+Education
+B.Tech Computer Science, 2023 - 2027
+
+Projects
+Library Management System
+College project for tracking books.
+
+Skills: C, Java, HTML, CSS

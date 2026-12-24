@@ -1,0 +1,9 @@
+Sofia Martinez
+sofia.martinez@example.com
+
+I am a data engineer with seven years of experience. I build batch pipelines
+in Python and Spark, schedule them with Airflow and model the output in SQL.
+My team moved away from Hadoop before I joined, so I have not used it.
+
+Education
+MSc Statistics, 2018

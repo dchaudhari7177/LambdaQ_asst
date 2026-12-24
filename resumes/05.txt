@@ -1,0 +1,16 @@
+Name: Fatima Sheikh
+Email: fatima.sheikh@example.com
+City: Hyderabad
+
+Work Experience
+Data Analyst, Orchid Retail
+2022 - Present
+Reporting Analyst, Coral Foods
+2019 - 2022
+
+Skills
+Languages: Python, R
+Tools: Tableau, Excel
+
+Hobbies
+Chess, running

@@ -1,0 +1,12 @@
+Neha Gupta
+neha.gupta@example.com
+
+Skills: Python, FastAPI, MongoDB, Docker
+
+Experience
+Python Developer, Cedar Health
+Feb 2022 - Feb 2025
+- Built appointment APIs
+
+Education
+B.Sc Computer Science, 2018 - 2021

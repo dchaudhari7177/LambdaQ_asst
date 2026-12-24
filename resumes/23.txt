@@ -1,0 +1,11 @@
+Mohammed Ali
+mohammed.ali@example.com
+
+Experience
+Data Scientist, Falcon Analytics
+Sep 2020 - Dec 2024
+
+Skills
+Python       ●●●●○
+Pandas       ●●●●●
+Scikit-learn ●●●○○

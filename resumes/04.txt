@@ -1,0 +1,11 @@
+JAMES O'CONNOR | Backend Engineer
+Dublin | james.oconnor@example.ie
+
+WORK EXPERIENCE
+Senior Engineer, Harbour Pay
+09/2021 - 11/2024
+Engineer, Greenfield Software
+06/2018 - 08/2021
+
+SKILLS
+Go | Kafka | Redis | AWS

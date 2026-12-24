@@ -1,0 +1,11 @@
+Submitted by Talent Bridge Agency
+Agency contact: jobs@talentbridge.example.com
+
+Candidate: Grace Okafor
+Candidate email: grace.okafor@example.org
+
+Summary
+Project manager with 8 years of experience in telecom.
+
+Skills
+Jira, Confluence, MS Project, Scrum

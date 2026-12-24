@@ -1,0 +1,13 @@
+karthik.s@example.com
++91 98450 00006
+Karthik Subramanian
+Full stack developer
+
+Experience
+Full Stack Developer, Mango Apps
+Jan 2021 - Jan 2024
+Freelance Web Developer (part time)
+May 2020 - May 2023
+
+Skills
+JavaScript, React, Node.js, CI/CD

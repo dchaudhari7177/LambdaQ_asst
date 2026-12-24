@@ -1,0 +1,10 @@
+Tom Becker
+tom.becker@example.com
+
+Frontend developer, 2.5 years of experience, mostly in small product teams.
+
+What I work with
+TypeScript, Vue, GraphQL
+
+Education
+BSc Media Informatics, 2023

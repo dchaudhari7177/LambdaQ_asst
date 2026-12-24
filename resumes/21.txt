@@ -1,0 +1,12 @@
+Chen Wei
+chen.wei@example.com
+
+Summary
+3 years of experience in Python and 5 years of experience in Java.
+
+Experience
+Software Engineer, Jade Networks
+Jan 2017 - Present
+
+Skills
+Java, Python, Oracle

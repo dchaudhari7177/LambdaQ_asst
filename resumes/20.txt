@@ -1,0 +1,13 @@
+Lakshmi Narayanan
+lakshmi.n@example.com
+
+Experience
+Test Lead, Saffron Bank
+Jun 2022 - Jun 2025
+Career break
+Jun 2019 - May 2022
+Test Engineer, Marigold Insurance
+May 2016 - May 2019
+
+Skills
+Selenium, Java, Jira, Postman

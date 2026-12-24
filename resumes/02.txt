@@ -1,0 +1,17 @@
+RESUME
+
+Rohit Kumar Sharma
+Email: rohit.sharma@example.com
+Phone: 98450 00002
+
+Profile
+QA engineer with 5+ years of experience in web and mobile testing.
+
+Technical Skills
+- Selenium
+- Java
+- TestNG
+- Jenkins
+
+Education
+B.Tech, Pune University, 2019
