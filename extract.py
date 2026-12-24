@@ -67,17 +67,17 @@ def to_months(text):
 
 
 def get_years(text):
-    """Use 'N years' if it is written, otherwise add up the job dates."""
-    match = re.search(r"(\d+)\+? years", text)
-    if match:
-        return float(match.group(1))
-
+    """Add up the job dates. If there are none, use 'N years' from the text."""
     a_date = r"((?:[A-Za-z]+ |\d\d/)?\d{4}"
     pattern = a_date + r")\s*[-–]\s*" + a_date + r"|Present)"
-    months = 0
+    months = set()   # a set, so two jobs in the same month count once
     for start, end in re.findall(pattern, "\n".join(get_section(text, JOB_HEADINGS))):
-        months += to_months(end) - to_months(start)
-    return round(months / 12, 1)
+        months.update(range(to_months(start), to_months(end)))
+    if months:
+        return round(len(months) / 12, 1)
+
+    match = re.search(r"(\d+)\+? years", text)
+    return float(match.group(1)) if match else 0.0
 
 
 def get_skills(text):
