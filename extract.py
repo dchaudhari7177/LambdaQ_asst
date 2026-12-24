@@ -16,6 +16,7 @@ SKILL_HEADINGS = ["skills", "technical skills", "key skills"]
 JOB_HEADINGS = ["experience", "work experience", "employment", "internship"]
 OTHER_HEADINGS = ["summary", "profile", "objective", "education", "projects",
                   "certifications", "awards", "publications", "hobbies"]
+JOB_TITLES = ["engineer", "developer", "analyst", "manager"]
 ALL_HEADINGS = SKILL_HEADINGS + JOB_HEADINGS + OTHER_HEADINGS
 
 
@@ -48,6 +49,8 @@ def get_name(text):
         if not line or line.lower() in ["resume", "curriculum vitae"]:
             continue
         if "@" in line or re.search(r"\d", line):
+            continue
+        if line.split()[-1].lower() in JOB_TITLES:
             continue
         return line.title()
     return ""
