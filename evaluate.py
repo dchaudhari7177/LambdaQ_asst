@@ -37,6 +37,21 @@ def print_accuracy(title, results):
         print(f"  {field:7} {right}/{len(results)} = {right / len(results):.0%}")
 
 
+def badness(result):
+    """A wrong answer costs 2 points, a blank answer costs 1."""
+    points = 0
+    for correct, got, want in result.values():
+        if not correct:
+            points += 2 if got else 1
+    return points
+
+
+def print_failure(id, result):
+    for field, (correct, got, want) in result.items():
+        if not correct:
+            print(f"  {id} {field}: got {got!r}, want {want!r}")
+
+
 def print_failed_change():
     """The change that did not help: also split skills on '/'."""
     before = after = 0
@@ -59,11 +74,12 @@ if __name__ == "__main__":
     print_accuracy("Final check", {id: r for id, r in results.items() if id > "12"})
     print_accuracy("All", results)
 
-    print("\nFailures")
+    print("\n5 worst failures")
+    for id in sorted(results, key=lambda id: badness(results[id]), reverse=True)[:5]:
+        print_failure(id, results[id])
+
+    print("\nAll failures")
     for id, result in results.items():
-        for field in FIELDS:
-            correct, got, want = result[field]
-            if not correct:
-                print(f"  {id} {field}: got {got!r}, want {want!r}")
+        print_failure(id, result)
 
     print_failed_change()
