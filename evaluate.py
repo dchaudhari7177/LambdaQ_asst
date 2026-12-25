@@ -1,7 +1,4 @@
-"""Run the extractor on every resume and print how often each field is right.
 
-Usage: python evaluate.py
-"""
 import json
 import sys
 

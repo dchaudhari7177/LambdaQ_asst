@@ -1,4 +1,3 @@
-"""Usage: python test_extract.py"""
 import unittest
 
 from evaluate import is_correct

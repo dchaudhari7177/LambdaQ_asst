@@ -1,82 +1,69 @@
-# Resume field extractor
+# Resume Field Extractor
 
-Reads a plain-text resume and prints JSON with name, email, years of experience and skills.
-It needs Python 3.8 or newer and nothing else.
+A simple Python script that extracts name, email, years of experience and skills from a plain-text resume.
 
-## Commands
+## Requirements
 
-Run these from inside this folder.
+Python 3.8 or above. No external libraries are required.
 
-```
-python extract.py resumes/01.txt    # extract one resume
-python evaluate.py                  # reproduce every number below
-python test_extract.py              # run the tests
+## How to run
+
+```bash
+python extract.py resumes/01.txt
+python evaluate.py
+python test_extract.py
 ```
 
 ## Approach
 
-Simple rules: a few regular expressions and a list of section headings. I chose rules because
-24 resumes are too few to train a model, an API costs money and can change its answers, and with
-rules I can point to the exact line that caused a mistake.
+I used regular expressions and section headings to extract the required fields. I went with a rule-based approach because the dataset is small, and it is easier to understand and debug the mistakes without using any ML model or external API.
 
-## Evaluation set
+## Dataset
 
-- 24 made-up resumes in `resumes/`. No real people.
-- They were written before the extractor. Some are clean, and some are awkward on purpose: two emails,
-  overlapping jobs, no skills heading, unusual dates.
-- The correct answers are in `answers.json`. They were not produced by the extractor.
-- 01-12 are for practice: I looked at their mistakes while writing the rules.
-- 13-24 are for the final check: I did not change any rule because of them.
+I created 24 sample resumes with different formats. Some have multiple emails, overlapping job dates, missing headings and different ways of mentioning experience.
 
-How an answer is decided:
+- Resumes 01-12: Used for developing and improving the rules.
+- Resumes 13-24: Used for final testing without changing the rules.
+- `answers.json` contains the manually prepared expected outputs.
 
-- **Years**: time in jobs and internships. Overlapping jobs count once. "Present" means December 2026,
-  and a year on its own means January. With no job dates, use the number the resume states.
-- **Skills**: what the skills section lists. With no such section, the tools the person says they use.
+All resumes are fictional.
 
-How an answer is scored:
+## Evaluation
 
-- **Name, email**: must match, ignoring capital letters.
-- **Years**: within 0.5.
-- **Skills**: the whole list must match. One missing or extra skill makes it wrong.
+- **Name and email:** Exact match, ignoring case.
+- **Experience:** Difference of up to 0.5 years is allowed. Overlapping jobs are counted only once. Present means December 2026, and dates with only a year are treated as January. If dates are missing, the stated experience is used.
+- **Skills:** All extracted skills should match the expected list. If there is no skills section, the tools mentioned in the resume are considered.
 
 ## Results
 
-| Field  | Practice (01-12) | Final check (13-24) | All 24 |
-|--------|------------------|---------------------|--------|
-| Name   | 11/12 = 92%  | 10/12 = 83%  | 21/24 = 88% |
-| Email  | 10/12 = 83%  | 12/12 = 100% | 22/24 = 92% |
-| Years  | 10/12 = 83%  | 7/12 = 58%   | 17/24 = 71% |
-| Skills | 11/12 = 92%  | 7/12 = 58%   | 18/24 = 75% |
+| Field | Practice (01-12) | Final (13-24) | Overall |
+|---|---|---|---|
+| Name | 11/12 (92%) | 10/12 (83%) | 21/24 (88%) |
+| Email | 10/12 (83%) | 12/12 (100%) | 22/24 (92%) |
+| Experience | 10/12 (83%) | 7/12 (58%) | 17/24 (71%) |
+| Skills | 11/12 (92%) | 7/12 (58%) | 18/24 (75%) |
 
-The final check is the fairer number. Years and skills drop a lot there, because those rules only
-know the formats I had already seen.
+The final test results are more reliable since those resumes were not used while developing the rules. Name and email extraction worked well, but experience and skills need improvement.
 
-## 5 worst failures
+## Top 5 failures
 
-A wrong answer costs 2 points and a blank or zero answer costs 1, because a wrong answer looks
-believable. Ties go to the lower resume number.
+I ranked the failures by giving 2 points for a wrong answer and 1 point for a missing or zero answer. In case of a tie, the lower resume number comes first.
 
-1. **Resume 11, name and email.** A recruitment agency put its own lines at the top. The code takes the
-   first line as the name and the first email it finds, so it returned the agency's details.
-2. **Resume 18, name and skills.** The name and email share one line. The code skips any line with an
-   email, so it moved on and returned the heading "Employment". It also does not split on "and", so
-   "QuickBooks and Tally" became one skill.
-3. **Resume 17, years and skills.** "Employment History" and "till date" are not known, so years is 0.
-   "Languages" is not a known heading either, so Tamil, English and Hindi became skills.
-4. **Resume 19, years and skills.** The pattern only reads whole numbers, so "2.5 years" became 5.
-   The skills heading is "What I work with", which is not in the list, so skills is empty.
-5. **Resume 07, years and skills.** "Seven years" is a word, not a digit. The skills are inside a
-   paragraph with no heading, so nothing was found.
+1. **Resume 11:** Extracted the recruitment agency's name and email instead of the candidate's details.
+2. **Resume 18:** Missed the name because it was on the same line as the email. Also failed to separate QuickBooks and Tally.
+3. **Resume 17:** Failed to recognise "Employment History" and "till date". Also extracted spoken languages as skills.
+4. **Resume 19:** Extracted 5 years instead of 2.5 years and failed to recognise the skills heading.
+5. **Resume 07:** Could not understand "Seven years" and missed skills mentioned inside a paragraph.
 
-## A change that did not help
+## What I tried but did not work
 
-Resume 24 writes skills as "PHP / Laravel / MySQL", so I tried splitting skills on `/` as well.
+I tried splitting skills using `/` to handle formats like `PHP / Laravel / MySQL`.
 
-| | Skills correct |
+| Approach | Correct skills |
 |---|---|
 | Before | 18/24 |
-| After  | 17/24 |
+| After | 17/24 |
 
-It broke "CI/CD" in resume 06 into "CI" and "CD". It did not even fix resume 24, because the heading
-there, "Skills & Tools", is not recognised. I left it off. `evaluate.py` prints both numbers.
+This broke skills like `CI/CD` into two separate skills. It also did not fix resume 24 because its heading, "Skills & Tools", was not recognised.
+
+Since the accuracy decreased, I decided to keep the original approach. Both results can be reproduced using `evaluate.py`.

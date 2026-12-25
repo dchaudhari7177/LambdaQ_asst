@@ -1,12 +1,8 @@
-"""Read a plain-text resume and print name, email, years and skills as JSON.
 
-Usage: python extract.py resumes/01.txt
-"""
 import json
 import re
 import sys
 
-# "Present" means this month. It is fixed so the results never change.
 TODAY = "Dec 2026"
 
 MONTHS = ["jan", "feb", "mar", "apr", "may", "jun",
